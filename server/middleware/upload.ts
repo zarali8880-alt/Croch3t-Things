@@ -11,10 +11,15 @@ export const UPLOADS_DIR = path.resolve(__dirname, '../uploads');
 
 export const ALLOWED_UPLOAD_MIMES: Record<string, string> = {
   'image/jpeg': '.jpg',
+  'image/jpg': '.jpg',
+  'image/pjpeg': '.jpg',
   'image/png': '.png',
   'image/webp': '.webp',
   'image/avif': '.avif',
+  'image/gif': '.gif',
 };
+
+const ALLOWED_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif']);
 
 export function hasSupabaseStorage(): boolean {
   return Boolean(
@@ -32,7 +37,7 @@ const storage = useMemoryStorage
         cb(null, UPLOADS_DIR);
       },
       filename: (_req, file, cb) => {
-        const ext = ALLOWED_UPLOAD_MIMES[file.mimetype] || '.jpg';
+        const ext = ALLOWED_UPLOAD_MIMES[file.mimetype] || path.extname(file.originalname).toLowerCase() || '.jpg';
         const name = `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${ext}`;
         cb(null, name);
       },
@@ -41,12 +46,13 @@ const storage = useMemoryStorage
 export const imageUpload = multer({
   storage,
   limits: {
-    fileSize: 5 * 1024 * 1024, // 5 MB
+    fileSize: 10 * 1024 * 1024, // 10 MB
     files: 10,
   },
   fileFilter: (_req, file, cb) => {
-    if (!ALLOWED_UPLOAD_MIMES[file.mimetype]) {
-      cb(new Error('Only JPG, PNG, WebP, and AVIF images are allowed'));
+    const ext = path.extname(file.originalname || '').toLowerCase();
+    if (!ALLOWED_UPLOAD_MIMES[file.mimetype] && !ALLOWED_EXTENSIONS.has(ext)) {
+      cb(new Error('Only JPG, PNG, WebP, AVIF, and GIF images are allowed'));
       return;
     }
     cb(null, true);

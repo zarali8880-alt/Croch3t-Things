@@ -96,11 +96,15 @@ if (!process.env.VERCEL && process.env.NODE_ENV === 'production' && fs.existsSyn
 
 // Global error handler (including Multer upload validation & DB initialization errors)
 app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
-  const message = err instanceof Error ? err.message : 'Internal server error';
+  const errObj = err as { code?: string; name?: string; status?: unknown; message?: string };
+  let message = err instanceof Error ? err.message : 'Internal server error';
+  if (errObj?.code === 'LIMIT_FILE_SIZE') {
+    message = 'Image file is too large (maximum allowed size is 10 MB).';
+  }
   const status =
-    typeof (err as { status?: unknown })?.status === 'number'
-      ? (err as { status: number }).status
-      : (err as { name?: string })?.name === 'MulterError'
+    typeof errObj?.status === 'number'
+      ? errObj.status
+      : errObj?.name === 'MulterError'
         ? 400
         : 400;
   res.status(status).json({ error: message });

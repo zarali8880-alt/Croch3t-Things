@@ -55,10 +55,20 @@ export const AdminCategoriesPage: React.FC = () => {
   const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const fd = new FormData();
-    fd.append('images', file);
-    const res = await adminFetch<{ urls: string[] }>('/api/admin/upload', { method: 'POST', body: fd });
-    if (res.urls[0]) setImageUrl(res.urls[0]);
+    setMsg('');
+    try {
+      const fd = new FormData();
+      fd.append('images', file);
+      const res = await adminFetch<{ urls: string[] }>('/api/admin/upload', { method: 'POST', body: fd });
+      if (res.urls[0]) {
+        setImageUrl(res.urls[0]);
+        setMsg('Category image uploaded! Click Save Category to apply.');
+      }
+    } catch (err) {
+      setMsg(err instanceof Error ? err.message : 'Image upload failed');
+    } finally {
+      e.target.value = '';
+    }
   };
 
   const handleSave = async (e: React.FormEvent) => {

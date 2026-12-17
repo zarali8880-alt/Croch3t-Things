@@ -40,12 +40,13 @@ export async function persistUploadedFile(file: Express.Multer.File, folder = 'm
     const bucket = getStorageBucketName();
     await ensurePublicBucket(client, bucket);
 
-    const ext = ALLOWED_UPLOAD_MIMES[file.mimetype] || '.jpg';
+    const extMatch = file.originalname?.match(/\.(jpe?g|png|webp|avif|gif)$/i);
+    const ext = ALLOWED_UPLOAD_MIMES[file.mimetype] || (extMatch ? `.${extMatch[1].toLowerCase().replace('jpeg', 'jpg')}` : '.jpg');
     const fileName = `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${ext}`;
     const objectPath = `${folder}/${fileName}`;
 
     const { error } = await client.storage.from(bucket).upload(objectPath, file.buffer, {
-      contentType: file.mimetype,
+      contentType: file.mimetype || 'image/jpeg',
       upsert: false,
     });
     if (error) {
