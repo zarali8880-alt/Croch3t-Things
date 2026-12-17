@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mocha: #713B13;
+  --color-chocolate: #48270F;
+  --color-espresso: #342014;
+  --color-beige: #EAD2BD;
+  --color-cream: #F8EDE3;
+  --color-peach: #E9BFA9;
+  --color-ivory: #FFFCF8;
+  --color-body: #493426;
+
+  --font-serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #493426;
+    background-color: #F8EDE3;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+    color: #48270F;
+  }
+
+  :focus-visible {
+    outline: 2px solid #713B13;
+    outline-offset: 2px;
+  }
+}
+
+.boutique-shadow {
+  box-shadow: 0 8px 28px -8px rgba(72, 39, 15, 0.08);
+}
+
+.boutique-shadow-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.boutique-shadow-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 34px -10px rgba(72, 39, 15, 0.14);
+}

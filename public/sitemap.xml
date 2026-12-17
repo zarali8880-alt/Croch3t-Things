@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc></url>
+  <url><loc>/shop</loc></url>
+  <url><loc>/categories</loc></url>
+  <url><loc>/category/key-rings</loc></url>
+  <url><loc>/category/bags</loc></url>
+  <url><loc>/category/flowers</loc></url>
+  <url><loc>/category/amigurumi-toys</loc></url>
+  <url><loc>/category/accessories</loc></url>
+  <url><loc>/category/home-decor</loc></url>
+  <url><loc>/category/handmade-gifts</loc></url>
+  <url><loc>/about</loc></url>
+  <url><loc>/custom-orders</loc></url>
+  <url><loc>/wishlist</loc></url>
+  <url><loc>/cart</loc></url>
+  <url><loc>/checkout</loc></url>
+  <url><loc>/contact</loc></url>
+  <url><loc>/faq</loc></url>
+  <url><loc>/shipping-returns</loc></url>
+  <url><loc>/privacy-policy</loc></url>
+  <url><loc>/terms-conditions</loc></url>
+</urlset>
